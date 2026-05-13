@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geo-AI Career Blueprint</title>
+<style>
+  /* ─── Retro 8-bit Variables ─── */
+  :root {
+    --color-bg: #d6d3d1; /* stone-300 */
+    --color-black: #1c1917;
+    --color-white: #f5f5f4;
+    --color-primary: #fbbf24; /* amber-400 */
+    --color-success: #a3e635; /* lime-400 */
+    --color-info: #22d3ee; /* cyan-400 */
+    --color-danger: #ef4444; /* red-500 */
+    --color-purple: #e879f9; /* fuchsia-400 */
+    
+    --border-thick: 3px solid var(--color-black);
+    --border-thin: 2px solid var(--color-black);
+    
+    /* NES 3D Box Shadows */
+    --nes-raised: inset -3px -3px 0px rgba(0,0,0,0.25), inset 3px 3px 0px rgba(255,255,255,0.7), 2px 2px 0px rgba(0,0,0,0.1);
+    --nes-pressed: inset 3px 3px 0px rgba(0,0,0,0.3), inset -2px -2px 0px rgba(255,255,255,0.7);
+    --nes-danger-raised: inset -3px -3px 0px #7f0000, inset 3px 3px 0px #ff8080;
+    
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  h2.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: var(--font-mono);
+    color: var(--color-black);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    padding: 1rem;
+  }
+
+  .root {
+    padding: 1rem 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* ─── Hero Section ─── */
+  .hero {
+    background: var(--color-primary);
+    border: var(--border-thick);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--nes-raised);
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    background: var(--color-black);
+    color: var(--color-primary);
+    padding: 4px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    border: var(--border-thin);
+  }
+  .hero h1 {
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+  }
+  .hero-sub {
+    font-size: 14px;
+    font-weight: bold;
+    color: #453303;
+  }
+
+  /* ─── Candidate Row ─── */
+  .candidate-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+  .c-chip {
+    background: var(--color-white);
+    border: var(--border-thin);
+    padding: 10px;
+    font-size: 12px;
+    box-shadow: var(--nes-raised);
+    font-weight: bold;
+  }
+  .c-chip strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #57534e;
+    margin-bottom: 4px;
+  }
+
+  /* ─── Navigation Tabs ─── */
+  .nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    background: #e7e5e4;
+    padding: 10px;
+    border: var(--border-thick);
+    box-shadow: var(--nes-pressed);
+  }
+  .tab-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 8px 16px;
+    border: var(--border-thin);
+    background: var(--color-white);
+    color: var(--color-black);
+    cursor: pointer;
+    box-shadow: var(--nes-raised);
+    text-transform: uppercase;
+  }
+  .tab-btn.active {
+    background: var(--color-info);
+    box-shadow: var(--nes-pressed);
+    transform: translateY(2px);
+  }
+  .tab-btn:hover:not(.active) {
+    background: #fefce8;
+  }
+
+  /* ─── Sections & Typography ─── */
+  .section { display: none; animation: fadeIn 0.3s; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .section-title {
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    background: var(--color-black);
+    color: var(--color-white);
+    display: inline-block;
+    padding: 6px 12px;
+    border: var(--border-thin);
+  }
+  .section-lead {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── Cards & Badges ─── */
+  .card {
+    background: var(--color-white);
+    border: var(--border-thick);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--nes-raised);
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .card p {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+  }
+  
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: var(--border-thin);
+    margin-bottom: 0.75rem;
+    box-shadow: var(--nes-raised);
+  }
+  .badge-blue { background: var(--color-info); color: #000; }
+  .badge-teal { background: var(--color-success); color: #000; }
+  .badge-amber { background: var(--color-primary); color: #000; }
+  .badge-coral { background: #fca5a5; color: #000; }
+  .badge-purple { background: var(--color-purple); color: #000; }
+  .badge-green { background: #86efac; color: #000; }
+
+  /* ─── Stack Layers ─── */
+  .layer-grid { display: grid; gap: 12px; }
+  .layer {
+    border: var(--border-thick);
+    padding: 1.25rem;
+    background: #fafaf9;
+    box-shadow: var(--nes-raised);
+  }
+  .layer-num {
+    font-size: 12px;
+    font-weight: 900;
+    background: var(--color-black);
+    color: var(--color-success);
+    display: inline-block;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .layer-title { font-size: 16px; font-weight: 900; margin-bottom: 8px; text-transform: uppercase; }
+  .layer-body { font-size: 13px; font-weight: bold; }
+  
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border: var(--border-thin);
+    background: #e7e5e4;
+    box-shadow: var(--nes-raised);
+  }
+
+  /* ─── Identity & Synergy ─── */
+  .identity-card {
+    border: 4px solid var(--color-black);
+    padding: 1.5rem;
+    text-align: center;
+    margin: 1.5rem 0;
+    background: #fef08a;
+    box-shadow: var(--nes-raised);
+  }
+  .identity-title { font-size: 12px; font-weight: 900; background: #000; color: #fff; display: inline-block; padding: 4px 10px; margin-bottom: 12px; }
+  .identity-name { font-size: 22px; font-weight: 900; color: #000; margin-bottom: 8px; text-transform: uppercase; }
+  .identity-sub { font-size: 14px; font-weight: bold; }
+
+  .synergy-box {
+    border: var(--border-thick);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    background: #e0f2fe;
+    box-shadow: var(--nes-raised);
+  }
+  .synergy-title { font-size: 14px; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; border-bottom: var(--border-thin); padding-bottom: 4px; }
+  .domain-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .domain-node { font-size: 11px; font-weight: 900; padding: 6px 10px; border: var(--border-thin); box-shadow: var(--nes-raised); }
+  .domain-arrow { font-size: 16px; font-weight: 900; }
+
+  /* ─── Roadmap Timeline (8-bit style) ─── */
+  .road-item {
+    border-left: 4px solid var(--color-black);
+    padding: 0 0 2rem 1.5rem;
+    position: relative;
+    margin-left: 10px;
+  }
+  .road-dot {
+    width: 20px;
+    height: 20px;
+    background: var(--color-white);
+    border: var(--border-thick);
+    position: absolute;
+    left: -12px;
+    top: 0px;
+  }
+  .road-dot.done { background: var(--color-success); box-shadow: var(--nes-raised); }
+  .road-dot.active { background: var(--color-primary); box-shadow: var(--nes-raised); }
+  
+  .road-period { font-size: 12px; font-weight: 900; background: #000; color: #fff; display: inline-block; padding: 2px 8px; margin-bottom: 8px; }
+  .road-title { font-size: 15px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px; }
+  .road-body { font-size: 13px; font-weight: bold; margin-bottom: 10px; }
+  .road-tasks { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ─── Stats & Niches ─── */
+  .salary-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .stat-card {
+    background: var(--color-white);
+    border: var(--border-thick);
+    padding: 1rem;
+    text-align: center;
+    box-shadow: var(--nes-raised);
+  }
+  .stat-label { font-size: 11px; font-weight: 900; margin-bottom: 8px; text-transform: uppercase; }
+  .stat-val { font-size: 24px; font-weight: 900; text-shadow: 2px 2px 0px #ccc; }
+  .stat-sub { font-size: 11px; font-weight: bold; margin-top: 4px; }
+
+  .niche-card {
+    background: #f1f5f9;
+    border: var(--border-thick);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--nes-raised);
+  }
+  .niche-rate { font-size: 20px; font-weight: 900; margin-bottom: 8px; color: #166534; }
+  .niche-title { font-size: 16px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
+  .niche-body { font-size: 13px; font-weight: bold; }
+
+  /* ─── University Cards ─── */
+  .germany-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .uni-card {
+    border: var(--border-thick);
+    padding: 1.25rem;
+    background: var(--color-white);
+    box-shadow: var(--nes-raised);
+  }
+  .uni-name { font-size: 14px; font-weight: 900; background: var(--color-black); color: var(--color-primary); padding: 4px 8px; display: inline-block; margin-bottom: 10px; }
+  .uni-stat { font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+
+  /* ─── Notes & Quotes ─── */
+  .warn-note { background: #fef08a; border: var(--border-thick); padding: 10px; font-size: 13px; font-weight: bold; margin-top: 10px; box-shadow: var(--nes-pressed); }
+  .success-note { background: #bbf7d0; border: var(--border-thick); padding: 10px; font-size: 13px; font-weight: bold; margin-top: 10px; box-shadow: var(--nes-pressed); }
+  .quote-block {
+    border: var(--border-thick);
+    padding: 1rem;
+    background: var(--color-info);
+    margin: 1.5rem 0;
+    font-size: 14px;
+    font-weight: 900;
+    box-shadow: var(--nes-raised);
+    text-transform: uppercase;
+  }
+
+  /* ─── Progress Bars (8-bit) ─── */
+  .skill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: bold; }
+  .skill-name { width: 180px; flex-shrink: 0; }
+  .skill-bar { flex: 1; border: var(--border-thin); height: 20px; background: #fff; box-shadow: var(--nes-pressed); position: relative; }
+  .progress-fill { height: 100%; background: var(--color-success); border-right: var(--border-thin); }
+  .skill-level { font-size: 11px; font-weight: 900; min-width: 80px; text-align: right; text-transform: uppercase; }
+
+  /* ─── VS Cards (AI-Proof) ─── */
+  .ai-proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .vs-card { border: var(--border-thick); padding: 1.25rem; box-shadow: var(--nes-raised); }
+  .vs-card.danger { background: #fca5a5; }
+  .vs-card.safe { background: #86efac; }
+  .vs-title { font-size: 14px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; border-bottom: var(--border-thin); padding-bottom: 6px; }
+  .vs-item { font-size: 13px; font-weight: bold; margin-bottom: 8px; display: flex; gap: 8px; }
+  .vs-item::before { content: "►"; font-size: 10px; padding-top: 2px; }
+
+  /* ─── FAANG List ─── */
+  .faang-list { list-style: none; }
+  .faang-list li { display: flex; gap: 12px; margin-bottom: 12px; font-size: 13px; font-weight: bold; background: #f5f5f4; border: var(--border-thin); padding: 10px; box-shadow: var(--nes-raised); }
+  .faang-num { width: 24px; height: 24px; background: var(--color-black); color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0; border: 2px solid #fff; box-shadow: 2px 2px 0 #000; }
+
+  /* ─── MS-DOS Terminal Style Code Block ─── */
+  .code-block {
+    background: #000;
+    border: 4px solid #555;
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: bold;
+    color: #4ade80; /* Terminal Green */
+    overflow-x: auto;
+    margin: 1rem 0;
+    box-shadow: var(--nes-pressed);
+  }
+  .code-comment { color: #a1a1aa; }
+  .code-kw { color: #c084fc; } /* purple */
+  .code-fn { color: #60a5fa; } /* blue */
+  .code-str { color: #fde047; } /* yellow */
+  .code-num { color: #f87171; } /* red */
+</style>
+</head>
+<body>
+
+<div class="root">
+  <h2 class="sr-only">Geo-AI Career Blueprint for Mokammel Morshed — exhaustive deep research report covering domain merger, technical roadmap, Germany market analysis, and AI-proofing strategy</h2>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Tier-1 Career Arch · May 2026</div>
+    <h1>The Geo-AI Architect Blueprint</h1>
+    <p class="hero-sub">A 24-month master roadmap merging GIS, ML, AI, Data Analytics, Data Science, and Data Engineering into one singular, AI-proof professional identity — built for Mokammel Morshed.</p>
+    <div class="candidate-row">
+      <div class="c-chip"><strong>Candidate</strong>Mokammel Morshed, KUET URP</div>
+      <div class="c-chip"><strong>Target Identity</strong>Geospatial AI Engineer</div>
+      <div class="c-chip"><strong>Horizon</strong>Germany MSc ➔ FAANG Tier-1</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('vision')">VISION</button>
+    <button class="tab-btn" onclick="showTab('stack')">STACK</button>
+    <button class="tab-btn" onclick="showTab('roadmap')">ROADMAP</button>
+    <button class="tab-btn" onclick="showTab('market')">MARKET</button>
+    <button class="tab-btn" onclick="showTab('aiproof')">AI-PROOF</button>
+    <button class="tab-btn" onclick="showTab('code')">CODE</button>
+  </div>
+
+  <!-- SECTION 1: VISION -->
+  <div class="section active" id="sec-vision">
+    <div class="section-title">Sec 1: Domain Merger</div>
+    <p class="section-lead">Six domains. One identity. Your URP background is not a limitation — it is the competitive moat that no bootcamp graduate can replicate.</p>
+
+    <div class="identity-card">
+      <div class="identity-title">Your singular professional title</div>
+      <div class="identity-name">Geospatial AI Engineer</div>
+      <div class="identity-sub">The person who builds intelligent urban systems — from raw satellite pixels to deployed predictive dashboards — with the rare ability to speak both the language of city planners and cloud engineers.</div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-blue">The Synergy Engine</div>
+      <h3>Why URP + AI/DE = The Rarest Stack</h3>
+      <p>Think of a smart city as a living organism. Every sensor, road network, zoning boundary, and population census is a cell emitting data. A pure software engineer sees a stream of coordinates. A pure urban planner sees a map. You — with URP domain knowledge and full-stack data engineering — see the <em>nervous system</em>. You understand not just what the data says, but why it was collected, what the city policy behind it is, and how to build models that a municipality or a logistics company will actually deploy in production.</p>
+    </div>
+
+    <div class="synergy-box">
+      <div class="synergy-title">The 6-Domain Synergy Flow</div>
+      <div class="domain-flow">
+        <span class="domain-node badge-purple">URP Domain Knowledge</span>
+        <span class="domain-arrow">➔</span>
+        <span class="domain-node badge-teal">GIS/Spatial Analysis</span>
+        <span class="domain-arrow">➔</span>
+        <span class="domain-node badge-blue">Data Engineering</span>
+      </div>
+      <div class="domain-flow">
+        <span class="domain-node badge-amber">Data Science/Analytics</span>
+        <span class="domain-arrow">➔</span>
+        <span class="domain-node badge-coral">ML / AI Models</span>
+        <span class="domain-arrow">➔</span>
+        <span class="domain-node badge-green">Web/DevOps Deployment</span>
+      </div>
+      <p style="font-size:13px; margin-top:1rem; font-weight:bold;">Each arrow is a monetizable skill transition. The full chain — from a Feni district shapefile to a live urban growth prediction API on meheran.dev — is your proof-of-work portfolio. Each domain alone is commoditized. The complete chain, applied to urban systems, is your X-Factor.</p>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-coral">The X-Factor</div>
+      <h3>What makes a Planner who codes irreplaceable</h3>
+      <p>A Data Scientist handed satellite imagery of Dhaka asks: "What clustering algorithm should I use?" You ask: "What is the RAJUK zoning policy, which wards have the highest informal settlement growth, and how does monsoon flooding affect land-use change prediction?" That contextual question is worth more than any algorithm choice. Your Administrative & Infrastructural map of Feni District is not a student project — it is evidence that you can formalize real-world geographic complexity into structured, analysis-ready data.</p>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-teal">Smart City Analogy</div>
+      <h3>The "Nervous System" model</h3>
+      <p>Imagine Khulna's city management as a building with six floors. The basement is your Data Engineering (DE) — pipes carrying sensor readings. Floor 1 is your SQL/GIS analysis. Floor 2 is your Python stats. Floor 3 is your ML models predicting heat islands. Floor 4 is your Streamlit/n8n automation. The rooftop is your Next.js deployment. You are building this floor-by-floor. By month 24, you hand city clients the keys to the whole building.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: STACK -->
+  <div class="section" id="sec-stack">
+    <div class="section-title">Sec 2: Tech Stack Evolution</div>
+    <p class="section-lead">Four architectural layers. Each maps to your existing skills and extends them toward the Geo-AI Architect identity.</p>
+
+    <div class="layer-grid">
+      <div class="layer">
+        <div class="layer-num">Layer 1: Foundation</div>
+        <div class="layer-title">Data Layer (DE / SQL)</div>
+        <div class="layer-body">Spatial data from field sensors, satellite APIs, OpenStreetMap, and census portals must land somewhere before you can analyze it. The smart city analogy: you are building the municipal water mains.
+        <br><br>
+        <strong>Current strength:</strong> SQL, PostGIS basics, QGIS data management.<br>
+        <strong>Target additions:</strong> PostGIS advanced, Apache Kafka, dbt, BigQuery + GCP Earth Engine, STAC.</div>
+        <div class="skill-pills">
+          <span class="pill">PostGIS</span><span class="pill">dbt</span><span class="pill">Kafka</span><span class="pill">STAC API</span><span class="pill">Earth Engine</span>
+        </div>
+      </div>
+      
+      <div class="layer">
+        <div class="layer-num">Layer 2: Analysis</div>
+        <div class="layer-title">Analysis Layer (DA / GIS)</div>
+        <div class="layer-body">Python as the primary spatial statistics engine. This is where your ArcGIS/QGIS experience is converted into reproducible, versionable, scalable code.
+        <br><br>
+        <strong>Current strength:</strong> ArcGIS, QGIS, Python syntax, Esri MOOC.<br>
+        <strong>Target additions:</strong> GeoPandas, Shapely, Rasterio, PySAL, Leaflet + Folium, H3 hexagons.</div>
+        <div class="skill-pills">
+          <span class="pill">GeoPandas</span><span class="pill">Shapely</span><span class="pill">Rasterio</span><span class="pill">PySAL</span><span class="pill">H3 Hexagons</span>
+        </div>
+      </div>
+      
+      <div class="layer">
+        <div class="layer-num">Layer 3: Intelligence</div>
+        <div class="layer-title">Intelligence Layer (ML / AI)</div>
+        <div class="layer-body">Spatial ML combines computer vision, graph neural networks, and time-series forecasting. You answer: which ward will experience the highest informal settlement growth by 2030?
+        <br><br>
+        <strong>Core targets:</strong> Scikit-learn, PyTorch + torchgeo, XGBoost, LSTM/Transformer, Hugging Face geospatial models (Prithvi, Clay), LangChain + RAG.</div>
+        <div class="skill-pills">
+          <span class="pill">torchgeo</span><span class="pill">XGBoost</span><span class="pill">SAM</span><span class="pill">Clay Model</span><span class="pill">LangChain+GIS</span>
+        </div>
+      </div>
+      
+      <div class="layer">
+        <div class="layer-num">Layer 4: Deployment</div>
+        <div class="layer-title">Deployment Layer (Web / DevOps)</div>
+        <div class="layer-body">Your existing Next.js, React, and Tailwind skills are a significant head start. The gap to close is moving from frontend display to a full model-serving stack.
+        <br><br>
+        <strong>Current strength:</strong> React, Next.js, Tailwind, Streamlit, n8n.<br>
+        <strong>Target additions:</strong> FastAPI, Docker, Mapbox GL JS / Deck.gl, Vercel/GCP Cloud Run, GitHub Actions.</div>
+        <div class="skill-pills">
+          <span class="pill">FastAPI</span><span class="pill">Docker</span><span class="pill">Deck.gl</span><span class="pill">GCP Run</span><span class="pill">n8n ETL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem">
+      <div class="badge badge-amber">meheran.dev Evolution</div>
+      <h3>Converting your portfolio into a living Geo-AI lab</h3>
+      <p>Phase 1 (Mo 1–4): Interactive GeoPandas map of Feni District with live OSM overlay. Phase 2 (Mo 5–10): Deploy a land-use classification demo using a fine-tuned CNN. Phase 3 (Mo 11–18): Build a full Urban Growth Prediction dashboard for Khulna backed by a spatio-temporal ML model. This becomes your FAANG-level portfolio centerpiece.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: ROADMAP -->
+  <div class="section" id="sec-roadmap">
+    <div class="section-title">Sec 3: 24-Month Roadmap</div>
+    <p class="section-lead">Progression from current foundations to Germany MSc application readiness and FAANG interview-preparedness.</p>
+
+    <div class="road-item">
+      <div class="road-dot done"></div>
+      <div class="road-period">Months 1–3: Foundation</div>
+      <div class="road-title">Python Mastery + Spatial DE</div>
+      <div class="road-body">Master GeoPandas, Shapely, and Rasterio. Build your first PostGIS database with Feni District data. Complete Google Data Analyst Certificate and Esri MOOC.</div>
+      <div class="road-tasks">
+        <span class="pill">GeoPandas</span><span class="pill">PostGIS Feni</span><span class="pill">Google DA Cert</span>
+      </div>
+    </div>
+    
+    <div class="road-item">
+      <div class="road-dot active"></div>
+      <div class="road-period">Months 4–6: Spatial DS</div>
+      <div class="road-title">PySAL & First ML Model</div>
+      <div class="road-body">Deep dive into spatial statistics with PySAL. Build first land-use classification model using Random Forest. Deploy as FastAPI endpoint.</div>
+      <div class="road-tasks">
+        <span class="pill">PySAL</span><span class="pill">Random Forest</span><span class="pill">FastAPI</span>
+      </div>
+    </div>
+    
+    <div class="road-item">
+      <div class="road-dot"></div>
+      <div class="road-period">Months 7–9: Deep Learning</div>
+      <div class="road-title">torchgeo & CNNs</div>
+      <div class="road-body">Learn torchgeo and fine-tune a segmentation model (U-Net) on Sentinel-2 imagery. Complete Andrew Ng's Deep Learning Specialization.</div>
+      <div class="road-tasks">
+        <span class="pill">torchgeo U-Net</span><span class="pill">Sentinel-2</span><span class="pill">First Upwork Gig</span>
+      </div>
+    </div>
+    
+    <div class="road-item">
+      <div class="road-dot"></div>
+      <div class="road-period">Months 10–12: Scale</div>
+      <div class="road-title">dbt, Cloud & Portfolio Launch</div>
+      <div class="road-body">Build a complete spatial data pipeline. Complete GCP Professional Data Engineer cert. Launch the live Urban Heat Island monitoring dashboard for Khulna.</div>
+      <div class="road-tasks">
+        <span class="pill">dbt pipelines</span><span class="pill">GCP DE Cert</span><span class="pill">Khulna Live Board</span>
+      </div>
+    </div>
+    
+    <div class="road-item">
+      <div class="road-dot"></div>
+      <div class="road-period">Months 16–18: Applications</div>
+      <div class="road-title">German MSc & Research Output</div>
+      <div class="road-body">Prepare TH Deggendorf & TH Rosenheim applications. Get German A2 and IELTS 7.0+. Target a conference paper at ISPRS or FOSS4G.</div>
+      <div class="road-tasks">
+        <span class="pill">MSc Applied</span><span class="pill">German A2</span><span class="pill">IELTS 7.0</span><span class="pill">FOSS4G Paper</span>
+      </div>
+    </div>
+    
+    <div class="road-item">
+      <div class="road-dot"></div>
+      <div class="road-period">Months 22–24: Launch</div>
+      <div class="road-title">FAANG Prep & Internships</div>
+      <div class="road-body">Apply for internships at Google Geo, Uber Maps, Planet Labs, and Siemens. Ensure every portfolio project links to a GitHub repo and live demo.</div>
+      <div class="road-tasks">
+        <span class="pill">LeetCode 75</span><span class="pill">Google Geo</span><span class="pill">Siemens Infra</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: MARKET -->
+  <div class="section" id="sec-market">
+    <div class="section-title">Sec 4: Germany Market</div>
+    <p class="section-lead">Real market data for your target geography. The talent shortage is your structural advantage.</p>
+
+    <div class="salary-row">
+      <div class="stat-card">
+        <div class="stat-label">Geo-AI Data Scientist</div>
+        <div class="stat-val" style="color:var(--color-info)">€95K</div>
+        <div class="stat-sub">avg. senior, Munich/Berlin</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">GIS/Spatial Engineer</div>
+        <div class="stat-val" style="color:var(--color-success)">€52K</div>
+        <div class="stat-sub">entry-level post-MSc</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">AI Wage Premium</div>
+        <div class="stat-val" style="color:#d97706">56%</div>
+        <div class="stat-sub">above non-AI roles</div>
+      </div>
+    </div>
+
+    <div class="germany-grid">
+      <div class="uni-card">
+        <div class="uni-name">TH Deggendorf</div>
+        <div class="uni-stat"><strong>Strength:</strong> Applied AI & Data Science MSc, strong Bavaria tech connections</div>
+        <div class="uni-stat"><strong>Strategy:</strong> Propose a thesis on "ML-based Land Use Classification for Bavarian Smart City Planning"</div>
+        <div class="warn-note">Tuition: ~€600/sem. Living costs lower than Munich.</div>
+      </div>
+      <div class="uni-card">
+        <div class="uni-name">TH Rosenheim</div>
+        <div class="uni-stat"><strong>Strength:</strong> Digital Engineering MSc, close to Munich (BMW/Audi/MAN pipeline)</div>
+        <div class="uni-stat"><strong>Strategy:</strong> Frame app around spatial data pipelines for autonomous vehicle HD mapping</div>
+        <div class="success-note">Proximity to Munich means internship access at BMW Maps & HERE Technologies.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-coral">FAANG Hiring Bar Checklist</div>
+      <h3>Google Maps / Uber / Tesla requirements</h3>
+      <ul class="faang-list">
+        <li><div class="faang-num">1</div><div>Deployed project at scale (live URL, real data impact).</div></li>
+        <li><div class="faang-num">2</div><div>Graph algorithm fluency (Dijkstra, A*, spatial indexing).</div></li>
+        <li><div class="faang-num">3</div><div>Distributed spatial systems (PostGIS partitioning, GeoParquet).</div></li>
+        <li><div class="faang-num">4</div><div>ML at scale with geographic features (spatial autocorrelation).</div></li>
+        <li><div class="faang-num">5</div><div>System design for location-based services.</div></li>
+        <li><div class="faang-num">6</div><div>Open-source contribution (GeoPandas, QGIS plugins).</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 5: AI-PROOF -->
+  <div class="section" id="sec-aiproof">
+    <div class="section-title">Sec 5: AI-Proof Strategy</div>
+    <p class="section-lead">Why a general Data Scientist is vulnerable — and why your specific profile is structurally protected.</p>
+
+    <div class="ai-proof-grid">
+      <div class="vs-card danger">
+        <div class="vs-title">At-risk: Generic DS</div>
+        <div class="vs-item">Builds standard tabular ML models</div>
+        <div class="vs-item">Uses AutoML tools (easily automated)</div>
+        <div class="vs-item">No domain knowledge — purely statistical</div>
+        <div class="vs-item">Replaceable by GPT-4o + code agents</div>
+      </div>
+      <div class="vs-card safe">
+        <div class="vs-title">Protected: Geo-AI Architect</div>
+        <div class="vs-item">Merges satellite imagery + urban policy</div>
+        <div class="vs-item">URP domain: knows why the data matters</div>
+        <div class="vs-item">Physical world complexity (cannot hallucinate)</div>
+        <div class="vs-item">Regulatory knowledge (planning law, zoning)</div>
+      </div>
+    </div>
+
+    <div class="quote-block">"The highest-value AI professionals in 2026 are those who combine AI engineering skills with deep industry knowledge."</div>
+
+    <div class="niche-card">
+      <div class="badge badge-blue">Freelance Niche 1</div>
+      <div class="niche-rate">$120–$200/hr</div>
+      <div class="niche-title">Satellite Imagery Analysis for Climate Tech</div>
+      <div class="niche-body">Climate tech startups need specialists for ML-based change detection on Sentinel-2 imagery (flood damage, deforestation). Toolkit: torchgeo + rasterio.</div>
+    </div>
+
+    <div class="niche-card">
+      <div class="badge badge-teal">Freelance Niche 2</div>
+      <div class="niche-rate">$100–$180/hr</div>
+      <div class="niche-title">Smart City GIS Data Pipeline Engineering</div>
+      <div class="niche-body">Municipalities need end-to-end pipelines: IoT sensor ➔ PostGIS ➔ real-time dashboard. Your n8n + PostGIS + Next.js stack fits perfectly.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: CODE LOGIC -->
+  <div class="section" id="sec-code">
+    <div class="section-title">Sec 6: Code & Logic Eval</div>
+    <p class="section-lead">Practical Python patterns for a Geo-AI Engineer (Terminal Style).</p>
+
+    <div class="card">
+      <div class="badge badge-coral">Critical Pattern 1</div>
+      <h3>Safe date parsing in spatial temporal data</h3>
+      <p>A leading zero error can silently corrupt your temporal analysis.</p>
+      
+      <div class="code-block">
+<span class="code-comment"># WRONG — never parse date parts as raw ints without validation</span>
+<span class="code-kw">def</span> <span class="code-fn">parse_sentinel_unsafe</span>(filename):
+    parts = filename.<span class="code-fn">split</span>(<span class="code-str">"_"</span>)[<span class="code-num">1</span>]  <span class="code-comment"># "20230904T060451"</span>
+    month = <span class="code-fn">int</span>(parts[<span class="code-num">4</span>:<span class="code-num">6</span>])
+    <span class="code-kw">return</span> month
+
+<span class="code-comment"># CORRECT — use datetime.strptime</span>
+<span class="code-kw">from</span> datetime <span class="code-kw">import</span> datetime
+
+<span class="code-kw">def</span> <span class="code-fn">parse_sentinel_date</span>(filename: <span class="code-fn">str</span>) -> datetime:
+    date_str = filename.<span class="code-fn">split</span>(<span class="code-str">"_"</span>)[<span class="code-num">1</span>].<span class="code-fn">split</span>(<span class="code-str">"T"</span>)[<span class="code-num">0</span>]
+    <span class="code-kw">return</span> datetime.<span class="code-fn">strptime</span>(date_str, <span class="code-str">"%Y%m%d"</span>)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-blue">Critical Pattern 2</div>
+      <h3>Managing GeoPandas — CRS & Spatial Join Safety</h3>
+      <div class="code-block">
+<span class="code-kw">import</span> geopandas <span class="code-kw">as</span> gpd
+<span class="code-kw">from</span> shapely.validation <span class="code-kw">import</span> make_valid
+
+<span class="code-kw">def</span> <span class="code-fn">load_spatial_layer</span>(path, target_crs=<span class="code-str">"EPSG:32646"</span>):
+    gdf = gpd.<span class="code-fn">read_file</span>(path)
+    
+    <span class="code-comment"># 1. Validate geometry</span>
+    gdf[<span class="code-str">"geometry"</span>] = gdf[<span class="code-str">"geometry"</span>].<span class="code-fn">apply</span>(make_valid)
+    
+    <span class="code-comment"># 2. Always reproject</span>
+    <span class="code-kw">if</span> gdf.crs <span class="code-kw">is</span> <span class="code-kw">None</span>:
+        gdf = gdf.<span class="code-fn">set_crs</span>(<span class="code-str">"EPSG:4326"</span>)
+    <span class="code-kw">return</span> gdf.<span class="code-fn">to_crs</span>(target_crs)
+
+<span class="code-kw">def</span> <span class="code-fn">join_points</span>(points, zones):
+    <span class="code-comment"># #1 bug in spatial pipelines: CRS mismatch</span>
+    <span class="code-kw">assert</span> points.crs == zones.crs
+    <span class="code-kw">return</span> gpd.<span class="code-fn">sjoin</span>(points, zones, how=<span class="code-str">"left"</span>, predicate=<span class="code-str">"within"</span>)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge badge-green">Skill Progression Tracker</div>
+      <h3>Honest assessment of starting position</h3>
+      
+      <div class="skill-row">
+        <span class="skill-name">Python</span>
+        <div class="skill-bar"><div class="progress-fill" style="width:60%"></div></div>
+        <span class="skill-level">Dev</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">SQL</span>
+        <div class="skill-bar"><div class="progress-fill" style="width:55%"></div></div>
+        <span class="skill-level">Dev</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">GIS (QGIS)</span>
+        <div class="skill-bar"><div class="progress-fill" style="width:70%"></div></div>
+        <span class="skill-level">Int</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">React/Next</span>
+        <div class="skill-bar"><div class="progress-fill" style="width:65%"></div></div>
+        <span class="skill-level">Int</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">ML / AI</span>
+        <div class="skill-bar"><div class="progress-fill" style="width:20%"></div></div>
+        <span class="skill-level">Found</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">URP Domain</span>
+        <div class="skill-bar"><div class="progress-fill" style="width:80%"></div></div>
+        <span class="skill-level">Strong</span>
+      </div>
+      
+      <div class="success-note">Your URP domain knowledge is already at a professional level. The urban planning expertise you are building at KUET is your permanent structural advantage.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
