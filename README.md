@@ -1,21 +1,55 @@
-# Geo-AI Career Blueprint
+<div align="center">
 
-Geo-AI Career Blueprint is an interactive retro-inspired web experience that explores the intersection of Urban Planning, GIS, Artificial Intelligence, Data Science, and Spatial Computing. The project visualizes how modern geospatial technologies can evolve into intelligent urban systems through a combination of spatial analysis, machine learning, automation, and full-stack deployment.
+# 🕹️ Geo-AI Career Blueprint 🌍
 
-Live Project:  
-https://mkmeheran.github.io/PlanExecution/
+> *An interactive, retro-inspired 8-bit web experience exploring the intersection of Urban Planning, GIS, AI, and Spatial Computing.*
 
-Built with a minimalist 8-bit inspired interface, the blueprint presents a future-focused career architecture for the next generation of Geospatial AI Engineers. Instead of treating GIS as only a mapping tool, the project frames cities as living data systems where sensors, infrastructure, mobility, climate, and human activity continuously generate spatial intelligence.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Play_Now-fbbf24?style=for-the-badge&logo=googlechrome&logoColor=black)](https://mkmeheran.github.io/PlanExecution/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-meheran.dev-22d3ee?style=for-the-badge&logo=vercel&logoColor=black)](https://meheran.dev)
 
-The experience combines concepts such as smart city infrastructure, geospatial machine learning, satellite imagery analysis, data engineering pipelines, and AI-powered urban analytics into a single interactive narrative. The overall goal is to demonstrate how Urban Planning knowledge can merge with modern computational systems to create scalable, AI-driven spatial solutions.
+</div>
 
-The project is fully built using HTML, CSS, and Vanilla JavaScript.
+---
 
-Live Project:  
-https://mkmeheran.github.io/PlanExecution/
+## 👾 The Vision
 
-Created by Mokammel Morshed  
-Department of Urban and Regional Planning (URP), KUET
+Instead of treating GIS purely as a mapping tool, **Geo-AI Career Blueprint** frames cities as *living data systems*. Every sensor, infrastructure, mobility pattern, and climate shift continuously generates spatial intelligence.
 
-Portfolio:  
-https://meheran.dev
+Built with a minimalist **NES/8-bit inspired interface**, this project presents a future-focused career architecture for the next generation of Geospatial AI Engineers. It demonstrates how Urban Planning knowledge merges with modern computational systems to create scalable, AI-driven spatial solutions.
+
+---
+
+## 💾 Core Concepts Explored
+
+*   🏙️ **Smart City Infrastructure:** Building the "nervous system" of urban environments.
+*   🤖 **Geospatial Machine Learning:** Moving beyond standard tabular ML to spatial models.
+*   🛰️ **Satellite Imagery Analysis:** Processing Earth observation data at scale.
+*   🚰 **Data Engineering Pipelines:** Creating robust, scalable flows for spatial data.
+*   📊 **AI-Powered Urban Analytics:** Delivering actionable insights for city planners and tech giants.
+
+---
+
+## 🛠️ Built With
+
+No heavy frameworks. Just pure, retro web magic:
+
+*   **`HTML5`** — Semantic and accessible structure.
+*   **`CSS3`** — Custom 8-bit shadows (`nes-raised`, `nes-pressed`), pixel-art borders, and vibrant retro color palettes.
+*   **`Vanilla JavaScript`** — Clean, lightweight interactive logic for tab navigation and UI state.
+
+---
+
+## 🔗 Links & Resources
+
+*   **Live Project:** [Geo-AI Career Blueprint 🎮](https://mkmeheran.github.io/PlanExecution/)
+*   **Creator Portfolio:** [meheran.dev 🌐](https://meheran.dev)
+
+---
+
+## 👨‍💻 About the Creator
+
+**Mokammel Morshed**  
+*Department of Urban and Regional Planning (URP)*  
+*Khulna University of Engineering & Technology (KUET)*  
+
+Geospatial AI enthusiast passionate about bridging the gap between urban complexity and artificial intelligence.
